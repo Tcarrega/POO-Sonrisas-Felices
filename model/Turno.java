@@ -3,6 +3,7 @@ package src.model;
 import java.util.Date;
 
 public class Turno {
+
     private static int contador = 1;
     private Integer id;
     private Paciente paciente;

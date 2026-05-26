@@ -18,9 +18,13 @@ public class ServicioPaciente {
     }
 
     public void registrarPaciente(Paciente paciente) throws DatoInvalidoException {
-        if (paciente == null || paciente.getDni() == null) {
+        if (paciente == null) {
             throw new DatoInvalidoException("Paciente inválido o faltan datos obligatorios.");
         }
+        validarTextoObligatorio(paciente.getNombre(), "nombre");
+        validarTextoObligatorio(paciente.getApellido(), "apellido");
+        validarTextoObligatorio(paciente.getDni(), "DNI");
+        validarTextoObligatorio(paciente.getMail(), "mail");
         repositorio.guardar(paciente);
     }
 
@@ -55,5 +59,11 @@ public class ServicioPaciente {
 
     public List<Paciente> listarPacientes() {
         return repositorio.listarTodos();
+    }
+
+    private void validarTextoObligatorio(String valor, String campo) throws DatoInvalidoException {
+        if (valor == null || valor.trim().isEmpty()) {
+            throw new DatoInvalidoException("El campo " + campo + " es obligatorio.");
+        }
     }
 }

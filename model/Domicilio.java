@@ -1,6 +1,7 @@
 package src.model;
 
 public class Domicilio {
+
     private String calle;
     private int numero;
     private String localidad;

@@ -20,7 +20,7 @@ public class ServicioTurno {
     public Turno crearTurno(Paciente paciente, Odontologo odontologo, Date fecha, Date hora, EstadoTurno estado)
             throws DatoInvalidoException, TurnoYaReservadoException {
 
-        if (paciente == null || odontologo == null) {
+        if (paciente == null || odontologo == null || fecha == null || hora == null || estado == null) {
             throw new DatoInvalidoException("Datos de paciente u odontólogo inválidos.");
         }
 
@@ -49,6 +49,9 @@ public class ServicioTurno {
 
     // Nuevo: Búsqueda por rango de fechas (Uso avanzado de colecciones)
     public List<Turno> buscarTurnosPorRango(Date fechaInicio, Date fechaFin) {
+        if (fechaInicio == null || fechaFin == null) {
+            return List.of();
+        }
         return repositorio.listarTodos().stream()
                 .filter(t -> !t.getFecha().before(fechaInicio) && !t.getFecha().after(fechaFin))
                 .collect(Collectors.toList());
@@ -56,6 +59,9 @@ public class ServicioTurno {
 
     // Nuevo: Filtrar por paciente
     public List<Turno> filtrarPorPaciente(Integer idPaciente) {
+        if (idPaciente == null) {
+            return List.of();
+        }
         return repositorio.listarTodos().stream()
                 .filter(t -> t.getPaciente().getId().equals(idPaciente))
                 .collect(Collectors.toList());
@@ -63,36 +69,45 @@ public class ServicioTurno {
 
     // Nuevo: Filtrar por odontólogo
     public List<Turno> filtrarPorOdontologo(Integer idOdontologo) {
+        if (idOdontologo == null) {
+            return List.of();
+        }
         return repositorio.listarTodos().stream()
                 .filter(t -> t.getOdontologo().getId().equals(idOdontologo))
                 .collect(Collectors.toList());
     }
 
-    public void cancelarTurno(Long id) {
-        Turno turno = repositorio.buscarPorId(id);
-        if (turno != null) {
-            turno.setEstado(EstadoTurno.CANCELADO);
-        }
+    public void cancelarTurno(Long id) throws DatoInvalidoException {
+        Turno turno = buscarTurno(id);
+        turno.setEstado(EstadoTurno.CANCELADO);
+        repositorio.guardar(turno);
     }
 
-    public void reprogramarTurno(Long id, Date nuevaFecha, Date nuevaHora) {
-        Turno turno = repositorio.buscarPorId(id);
-        if (turno != null) {
-            turno.setFecha(nuevaFecha);
-            turno.setHora(nuevaHora);
-            turno.setEstado(EstadoTurno.CONFIRMADO);
-        }
+    public void reprogramarTurno(Long id, Date nuevaFecha, Date nuevaHora) throws DatoInvalidoException {
+        Turno turno = buscarTurno(id);
+        turno.setFecha(nuevaFecha);
+        turno.setHora(nuevaHora);
+        turno.setEstado(EstadoTurno.CONFIRMADO);
+        repositorio.guardar(turno);
     }
 
     public List<Turno> listarTurnos() {
         return repositorio.listarTodos();
     }
 
-    public Turno buscarTurno(Long id) {
-        return repositorio.buscarPorId(id);
+    public Turno buscarTurno(Long id) throws DatoInvalidoException {
+        if (id == null) {
+            throw new DatoInvalidoException("El ID del turno no puede ser nulo.");
+        }
+        Turno turno = repositorio.buscarPorId(id);
+        if (turno == null) {
+            throw new DatoInvalidoException("No se encontró el turno con ID: " + id);
+        }
+        return turno;
     }
 
-    public void eliminarTurno(Long id) {
+    public void eliminarTurno(Long id) throws DatoInvalidoException {
+        buscarTurno(id);
         repositorio.eliminar(id);
     }
 }

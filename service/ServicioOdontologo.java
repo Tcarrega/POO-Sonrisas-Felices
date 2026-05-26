@@ -16,9 +16,13 @@ public class ServicioOdontologo {
     }
 
     public void registrarOdontologo(Odontologo odontologo) throws DatoInvalidoException {
-        if (odontologo == null || odontologo.getMatricula() == null) {
+        if (odontologo == null) {
             throw new DatoInvalidoException("Odontólogo inválido.");
         }
+        validarTextoObligatorio(odontologo.getNombre(), "nombre");
+        validarTextoObligatorio(odontologo.getApellido(), "apellido");
+        validarTextoObligatorio(odontologo.getMail(), "mail");
+        validarTextoObligatorio(odontologo.getMatricula(), "matrícula");
         repositorio.guardar(odontologo);
     }
 
@@ -38,5 +42,11 @@ public class ServicioOdontologo {
 
     public List<Odontologo> listarOdontologos() {
         return repositorio.listarTodos();
+    }
+
+    private void validarTextoObligatorio(String valor, String campo) throws DatoInvalidoException {
+        if (valor == null || valor.trim().isEmpty()) {
+            throw new DatoInvalidoException("El campo " + campo + " es obligatorio.");
+        }
     }
 }
