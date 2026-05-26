@@ -1,6 +1,6 @@
 package src.service;
 
-import src.exception.DatoInvalidoException;
+import src.exception.ClinicaException;
 import src.exception.OdontologoNoEncontradoException;
 import src.model.Odontologo;
 import src.repository.RepositorioOdontologo;
@@ -15,9 +15,9 @@ public class ServicioOdontologo {
         this.repositorio = repositorio;
     }
 
-    public void registrarOdontologo(Odontologo odontologo) throws DatoInvalidoException {
+    public void registrarOdontologo(Odontologo odontologo) throws ClinicaException {
         if (odontologo == null) {
-            throw new DatoInvalidoException("Odontólogo inválido.");
+            throw new ClinicaException("Odontólogo inválido.");
         }
         validarTextoObligatorio(odontologo.getNombre(), "nombre");
         validarTextoObligatorio(odontologo.getApellido(), "apellido");
@@ -44,9 +44,9 @@ public class ServicioOdontologo {
         return repositorio.listarTodos();
     }
 
-    private void validarTextoObligatorio(String valor, String campo) throws DatoInvalidoException {
+    private void validarTextoObligatorio(String valor, String campo) throws ClinicaException {
         if (valor == null || valor.trim().isEmpty()) {
-            throw new DatoInvalidoException("El campo " + campo + " es obligatorio.");
+            throw new ClinicaException("El campo " + campo + " es obligatorio.");
         }
     }
 }
