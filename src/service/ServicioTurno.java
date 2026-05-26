@@ -1,8 +1,9 @@
 package src.service;
 
-import src.exception.DatoInvalidoException;
+import src.exception.ClinicaException;
 import src.exception.TurnoYaReservadoException;
 import src.model.*;
+import src.model.Turno;
 import src.repository.RepositorioTurno;
 
 import java.util.Date;
@@ -18,10 +19,10 @@ public class ServicioTurno {
     }
 
     public Turno crearTurno(Paciente paciente, Odontologo odontologo, Date fecha, Date hora, EstadoTurno estado)
-            throws DatoInvalidoException, TurnoYaReservadoException {
+            throws ClinicaException, TurnoYaReservadoException {
 
         if (paciente == null || odontologo == null || fecha == null || hora == null || estado == null) {
-            throw new DatoInvalidoException("Datos de paciente u odontólogo inválidos.");
+            throw new ClinicaException("Datos de paciente u odontólogo inválidos.");
         }
 
         // Nuevo: Validación de turno ya ocupado usando Stream API
@@ -77,13 +78,13 @@ public class ServicioTurno {
                 .collect(Collectors.toList());
     }
 
-    public void cancelarTurno(Long id) throws DatoInvalidoException {
+    public void cancelarTurno(Long id) throws ClinicaException {
         Turno turno = buscarTurno(id);
         turno.setEstado(EstadoTurno.CANCELADO);
         repositorio.guardar(turno);
     }
 
-    public void reprogramarTurno(Long id, Date nuevaFecha, Date nuevaHora) throws DatoInvalidoException {
+    public void reprogramarTurno(Long id, Date nuevaFecha, Date nuevaHora) throws ClinicaException {
         Turno turno = buscarTurno(id);
         turno.setFecha(nuevaFecha);
         turno.setHora(nuevaHora);
@@ -95,18 +96,18 @@ public class ServicioTurno {
         return repositorio.listarTodos();
     }
 
-    public Turno buscarTurno(Long id) throws DatoInvalidoException {
+    public Turno buscarTurno(Long id) throws ClinicaException {
         if (id == null) {
-            throw new DatoInvalidoException("El ID del turno no puede ser nulo.");
+            throw new ClinicaException("El ID del turno no puede ser nulo.");
         }
         Turno turno = repositorio.buscarPorId(id);
         if (turno == null) {
-            throw new DatoInvalidoException("No se encontró el turno con ID: " + id);
+            throw new ClinicaException("No se encontró el turno con ID: " + id);
         }
         return turno;
     }
 
-    public void eliminarTurno(Long id) throws DatoInvalidoException {
+    public void eliminarTurno(Long id) throws ClinicaException {
         buscarTurno(id);
         repositorio.eliminar(id);
     }

@@ -1,7 +1,6 @@
-package src;
+package model.src;
 
 import src.exception.ClinicaException;
-import src.exception.DatoInvalidoException;
 import src.model.Domicilio;
 import src.model.EstadoTurno;
 import src.model.Odontologo;
@@ -235,7 +234,7 @@ public class Main {
     }
 
     private static void registrarPacienteParticular(Scanner scanner, ServicioPaciente servicioPaciente)
-            throws DatoInvalidoException {
+            throws ClinicaException {
 
         Integer id = leerEntero(scanner, "Ingrese ID: ");
         String nombre = leerTexto(scanner, "Ingrese nombre: ");
@@ -250,7 +249,7 @@ public class Main {
     }
 
     private static void registrarPacienteObraSocial(Scanner scanner, ServicioPaciente servicioPaciente)
-            throws DatoInvalidoException {
+            throws ClinicaException {
 
         Integer id = leerEntero(scanner, "Ingrese ID: ");
         String nombre = leerTexto(scanner, "Ingrese nombre: ");
@@ -268,7 +267,7 @@ public class Main {
     }
 
     private static void registrarOdontologo(Scanner scanner, ServicioOdontologo servicioOdontologo)
-            throws DatoInvalidoException {
+            throws ClinicaException {
 
         Integer id = leerEntero(scanner, "Ingrese ID: ");
         String nombre = leerTexto(scanner, "Ingrese nombre: ");
@@ -297,13 +296,13 @@ public class Main {
     }
 
     private static void buscarTurnosPorRango(Scanner scanner, ServicioTurno servicioTurno)
-            throws DatoInvalidoException {
+            throws ClinicaException {
 
         Date fechaInicio = leerFechaHora(scanner, "Ingrese fecha/hora de inicio (dd/MM/yyyy HH:mm): ");
         Date fechaFin = leerFechaHora(scanner, "Ingrese fecha/hora de fin (dd/MM/yyyy HH:mm): ");
 
         if (fechaInicio.after(fechaFin)) {
-            throw new DatoInvalidoException("La fecha inicial no puede ser mayor a la final.");
+            throw new ClinicaException("La fecha inicial no puede ser mayor a la final.");
         }
 
         imprimirTurnos(servicioTurno.buscarTurnosPorRango(fechaInicio, fechaFin));
@@ -382,12 +381,12 @@ public class Main {
         return new Domicilio(calle, numero, localidad, provincia);
     }
 
-    private static Date leerFechaHora(Scanner scanner, String mensaje) throws DatoInvalidoException {
+    private static Date leerFechaHora(Scanner scanner, String mensaje) throws ClinicaException {
         String texto = leerTexto(scanner, mensaje);
         try {
             return FORMATO_FECHA_HORA.parse(texto);
         } catch (ParseException e) {
-            throw new DatoInvalidoException("Formato de fecha/hora invalido. Use dd/MM/yyyy HH:mm.");
+            throw new ClinicaException("Formato de fecha/hora invalido. Use dd/MM/yyyy HH:mm.");
         }
     }
 
