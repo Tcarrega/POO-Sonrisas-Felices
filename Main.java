@@ -323,6 +323,15 @@ public class Main {
         System.out.println(servicioPaciente.buscarPorDni(dni));
     }
 
+    private static void calcularCostoConsulta(Scanner scanner, ServicioPaciente servicioPaciente)
+            throws ClinicaException {
+
+        Long idPaciente = leerLong(scanner, "Ingrese ID del paciente: ");
+        Paciente paciente = servicioPaciente.buscarPaciente(idPaciente);
+        double costo = paciente.calcularCostoConsulta();
+        System.out.println("Costo de consulta: $" + costo);
+    }
+
     private static void listarPacientesOrdenados(ServicioPaciente servicioPaciente) {
         List<Paciente> pacientesOrdenados = servicioPaciente.listarPacientesOrdenadosPorApellido();
         if (pacientesOrdenados.isEmpty()) {
